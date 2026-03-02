@@ -47,9 +47,11 @@ export default function Dashboard() {
         return () => es.close();
     }, []);
 
-    const allRefCodes = donations.map((d) => d.refcode);
+    const allRefCodes: string[] = donations.filter((item: Donation, index: number, self: Donation[]) =>
+        index === self.findIndex((t) => t.refcode === item.refcode)
+    ).map((d) => d.refcode);
 
-    const filtered = refcodeFilter === "all"
+    const filtered: Donation[]  = refcodeFilter === "all"
         ? donations
         : donations.filter(d => d.refcode === refcodeFilter);
 
